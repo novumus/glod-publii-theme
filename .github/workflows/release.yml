@@ -2,9 +2,17 @@ name: Release Glöd
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag (vX.Y.Z)
+        required: true
+        type: string
 permissions:
   contents: write
-concurrency: release-${{ github.ref }}
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+concurrency: release-${{ inputs.tag || github.ref_name }}
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -12,19 +20,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
           persist-credentials: false
       - name: Validate and build packages
         run: |
           python3 tests/check-config.py
-          python3 scripts/package.py "$GITHUB_REF_NAME"
+          python3 scripts/package.py "$RELEASE_TAG"
           cd dist
           sha256sum --check SHA256SUMS.txt
       - name: Publish verified files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" --verify-tag \
+          version="${RELEASE_TAG#v}"
+          gh release create "$RELEASE_TAG" --verify-tag \
             --title "Glöd $version" \
             --notes "Install glod-$version.zip in Publii. The source ZIP is for development." \
             "dist/glod-$version.zip" "dist/glod-$version-source.zip" dist/SHA256SUMS.txt

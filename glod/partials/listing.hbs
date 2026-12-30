@@ -1,0 +1,9 @@
+{{#if blogHome}}{{#unless @pagination.previousPage}}{{#each (glodVisibleFeatured featuredPosts)}}<div class="g-listing g-layout-{{@config.custom.layout}} {{#checkIf @config.custom.layout '==' 'grid'}}g-magazine{{else}}g-featured-list{{/checkIf}} g-featured-lead row"><div class="g-item col-12">{{> card eager=@first wideImage=true}}</div></div>{{/each}}{{/unless}}{{/if}}
+{{#checkIf @config.custom.layout '==' 'newspaper'}}
+{{> newspaper-listing}}
+{{else}}
+<div class="g-listing g-layout-{{@config.custom.layout}} g-card-format-{{@config.custom.gridCardFormat}} row {{#checkIfAll magazine @config.custom.magazineLead}}{{#unless @pagination.previousPage}}g-latest-lead {{#checkIf @config.custom.layout '==' 'grid'}}g-magazine{{/checkIf}}{{/unless}}{{/checkIfAll}}">
+{{#each posts}}<div class="g-item {{#checkIf @config.custom.layout '==' 'grid'}}col-12 col-md-6 col-xl-4{{else}}col-12{{/checkIf}}">{{> card eager=@first wideImage=../magazine}}</div>
+{{else}}{{#checkIfAll blogHome (glodHasFeatured featuredPosts)}}{{else}}{{#unless heroFromPost}}<p class="g-empty">{{#if @config.custom.text_empty}}{{@config.custom.text_empty}}{{else}}{{translate 'ui.empty'}}{{/if}}</p>{{/unless}}{{/checkIfAll}}{{/each}}
+</div>
+{{/checkIf}}{{> pagination}}

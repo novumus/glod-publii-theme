@@ -1,0 +1,7 @@
+<ul class="g-menu">
+{{#each items}}
+<li{{menuItemClasses}}>
+{{#if items}}<details><summary>{{label}}</summary>{{#if link}}<a href="{{menuUrl}}" {{#if target}}target="{{target}}"{{/if}} {{#if rel}}rel="{{rel}}"{{/if}}>{{label}}</a>{{/if}}{{> menu}}</details>
+{{else}}{{#if link}}<a href="{{menuUrl}}" {{#if title}}title="{{title}}"{{/if}} {{#if target}}target="{{target}}"{{/if}} {{#if rel}}rel="{{rel}}"{{/if}}>{{label}}</a>{{else}}<span>{{label}}</span>{{/if}}{{/if}}
+</li>{{/each}}
+</ul>

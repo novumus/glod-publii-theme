@@ -1,0 +1,14 @@
+{{#with (glodNewspaper posts magazine @config.custom.magazineLead @pagination.previousPage)}}
+<div class="g-newspaper g-newspaper-cards-{{@config.custom.gridCardFormat}}">
+  {{#if lead}}<div class="g-newspaper-lead g-magazine g-latest-lead g-layout-grid g-card-format-{{@config.custom.gridCardFormat}}"><div class="g-item">{{> card lead eager=true wideImage=true}}</div></div>{{/if}}
+  {{#each groups}}
+  <section class="g-newspaper-group g-newspaper-format-{{@config.custom.gridCardFormat}}">
+    {{#if tag}}<h2 class="g-newspaper-tag"><a href="{{tag.url}}">{{tag.name}}</a></h2>{{/if}}
+    <div class="g-newspaper-items">{{#each posts}}<div class="g-item">{{> card newspaperGroup=../tag}}</div>{{/each}}</div>
+  </section>
+  {{/each}}
+  {{#unless lead}}{{#unless groups}}
+    {{#unless ../heroFromPost}}{{#unless (glodHasFeatured ../featuredPosts)}}<p class="g-empty">{{#if @config.custom.text_empty}}{{@config.custom.text_empty}}{{else}}{{translate 'ui.empty'}}{{/if}}</p>{{/unless}}{{/unless}}
+  {{/unless}}{{/unless}}
+</div>
+{{/with}}

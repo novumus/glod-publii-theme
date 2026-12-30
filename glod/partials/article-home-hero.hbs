@@ -1,0 +1,10 @@
+{{#if featuredImage.url}}
+<figure class="g-home-hero g-landing-hero g-hero-with-copy g-article-home-hero {{#if @config.custom.heroFadeToContent}}g-hero-fade{{/if}} {{#if @config.custom.disableHeroOverlay}}g-hero-no-overlay{{/if}}">
+  <img src="{{featuredImage.url}}" {{#if @config.site.responsiveImages}}{{responsiveImageAttributes 'featuredImage' featuredImage.srcset.post '100vw'}}{{/if}} width="{{featuredImage.width}}" height="{{featuredImage.height}}" alt="{{featuredImage.alt}}" loading="eager" fetchpriority="high">
+  <figcaption class="container g-hero-content">{{> article-hero-copy}}</figcaption>
+</figure>
+{{else}}
+<section class="g-hero-text-only g-article-home-hero {{#if @config.custom.heroFadeToContent}}g-hero-text-divider{{/if}}">
+  <div class="container g-hero-content">{{> article-hero-copy}}</div>
+</section>
+{{/if}}

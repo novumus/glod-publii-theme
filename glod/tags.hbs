@@ -1,0 +1,1 @@
+{{> head}}<main id="content" class="container g-main" tabindex="-1"><header class="g-intro"><h1>{{#if @config.custom.text_tags}}{{@config.custom.text_tags}}{{else}}{{translate 'ui.tags'}}{{/if}}</h1></header><ul class="g-tag-index">{{#each tags}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}</ul></main>{{> footer}}

@@ -1,0 +1,15 @@
+{{#with (glodHomepage this @config.custom @pagination.previousPage)}}
+{{#if @config.custom.latestArticleAsHero}}
+  {{> head homeHero=heroFromPost.featuredImage.url}}
+  {{#if heroFromPost}}{{> article-home-hero heroFromPost}}{{/if}}
+{{else}}
+  {{> head homeHero=@config.custom.heroImage}}
+  {{> manual-home-hero}}
+{{/if}}
+<div class="g-latest-news">
+{{> latest-news-background}}
+<main id="content" class="container g-main" tabindex="-1">
+<header class="g-intro"><p class="g-eyebrow">{{@website.name}}</p>{{#if (glodHasHeroTitle heroFromPost @config.custom.latestArticleAsHero @config.custom.heroTitle)}}<h2>{{#if @config.custom.text_latest}}{{@config.custom.text_latest}}{{else}}{{translate 'ui.latest'}}{{/if}}</h2>{{else}}<h1>{{#if @config.custom.text_latest}}{{@config.custom.text_latest}}{{else}}{{translate 'ui.latest'}}{{/if}}</h1>{{/if}}</header>{{> listing blogHome=true magazine=(glodAllowLatestCard heroFromPost @config.custom.magazineLead)}}</main>
+</div>{{> footer}}
+
+{{/with}}

@@ -1,0 +1,9 @@
+<article class="g-card {{#unless featuredImage.url}}g-card-text{{/unless}}">
+{{#if featuredImage.url}}<a class="g-card-image" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{featuredImage.url}}" {{#if @config.site.responsiveImages}}{{#if wideImage}}{{responsiveImageAttributes 'featuredImage' featuredImage.srcset.post '100vw'}}{{else}}{{responsiveImageAttributes 'featuredImage' featuredImage.srcset.cards featuredImage.sizes.cards}}{{/if}}{{/if}} width="{{featuredImage.width}}" height="{{featuredImage.height}}" alt="" {{#if eager}}loading="eager" fetchpriority="high"{{else}}loading="lazy"{{/if}} decoding="async"></a>{{/if}}
+<div class="g-card-body">
+<div class="g-card-meta">{{> byline}}<time class="g-meta" datetime="{{date createdAt 'YYYY-MM-DDTHH:mm:ssZ'}}">{{date createdAt @config.custom.dateFormat}}</time></div>
+<h{{#if newspaperGroup}}3{{else}}2{{/if}}><a href="{{url}}">{{title}}</a></h{{#if newspaperGroup}}3{{else}}2{{/if}}>
+{{#if @config.custom.showTags}}{{> tags-inline}}{{/if}}
+{{#if excerpt}}<div class="g-excerpt{{#unless @config.custom.showExcerpt}} g-excerpt-compact-only{{/unless}}">{{#if hasCustomExcerpt}}{{{excerpt}}}{{else}}<p>{{{excerpt}}}</p>{{/if}}</div>{{/if}}
+<a class="g-read" href="{{url}}">{{#if @config.custom.text_readMore}}{{@config.custom.text_readMore}}{{else}}{{translate 'ui.readMore'}}{{/if}}<span class="g-sr">: {{title}}</span><span aria-hidden="true"> →</span></a>
+</div></article>

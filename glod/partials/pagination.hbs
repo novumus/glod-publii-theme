@@ -1,0 +1,4 @@
+{{#if @pagination}}<nav class="g-pagination" aria-label="{{#if @config.custom.text_pagination}}{{@config.custom.text_pagination}}{{else}}{{translate 'ui.pagination'}}{{/if}}">
+{{#if @pagination.previousPage}}<a class="g-page-link g-page-previous" href="{{@pagination.previousPageUrl}}"><span aria-hidden="true">←</span> {{#if @config.custom.text_prevPage}}{{@config.custom.text_prevPage}}{{else}}{{translate 'ui.prevPage'}}{{/if}}</a>{{/if}}
+{{#if @pagination.nextPage}}<a class="g-page-link g-page-next" href="{{@pagination.nextPageUrl}}">{{#if @config.custom.text_nextPage}}{{@config.custom.text_nextPage}}{{else}}{{translate 'ui.nextPage'}}{{/if}} <span aria-hidden="true">→</span></a>{{/if}}
+</nav>{{/if}}

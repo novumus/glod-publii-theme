@@ -1,0 +1,7 @@
+{{#if @config.page.showFeatureImage}}{{> head homeHero=page.featuredImage.url}}{{else}}{{> head}}{{/if}}
+{{#if @config.page.showFeatureImage}}{{#page}}{{#if @config.page.showTitle}}{{> full-hero pageHero=true titleOnImage=@config.custom.pageTitleOnImage imageOverlay=@config.custom.pageTitleImageOverlay}}{{else}}{{> full-hero pageHero=true}}{{/if}}{{/page}}{{/if}}<main id="content" class="container g-main {{#if readingLayout}}g-template-reading{{/if}} {{#if fullWidthLayout}}g-template-fullwidth{{/if}} {{#if landingLayout}}g-template-landing{{/if}}" tabindex="-1">
+{{#if @customHTML.beforePage}}<div class="g-slot">{{{@customHTML.beforePage}}}</div>{{/if}}
+<div class="g-template-columns {{#if contactLayout}}{{#checkIfAny @config.custom.contactName @config.custom.contactPhone @config.custom.contactEmail @config.custom.contactAddress}}g-template-has-sidebar{{/checkIfAny}}{{/if}}">{{#page}}<article>{{#if @config.page.showTitle}}{{#checkIfAll @config.custom.pageTitleOnImage @config.page.showFeatureImage featuredImage.url}}{{else}}<header class="g-article-heading"><h1>{{title}}</h1></header>{{/checkIfAll}}{{/if}}<div class="g-prose">{{{text}}}</div></article>{{/page}}{{#if contactLayout}}{{> page-contact}}{{/if}}</div>
+{{#if @customHTML.afterPage}}<div class="g-slot">{{{@customHTML.afterPage}}}</div>{{/if}}
+{{#if contactFormLayout}}{{> contact-form}}{{/if}}
+</main>{{> footer}}

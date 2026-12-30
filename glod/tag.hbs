@@ -1,0 +1,5 @@
+{{> head}}
+<div class="g-latest-news">
+{{> latest-news-background}}
+<main id="content" class="container g-main" tabindex="-1"><header class="g-intro"><p class="g-eyebrow">{{#if @config.custom.text_tagArchive}}{{@config.custom.text_tagArchive}}{{else}}{{translate 'ui.tagArchive'}}{{/if}}</p>{{#tag}}<h1>{{name}}</h1>{{#if tagViewConfig.showDescription}}{{#if description}}<div class="g-archive-description">{{{description}}}</div>{{/if}}{{/if}}{{/tag}}</header>{{> listing}}</main>
+</div>{{> footer}}

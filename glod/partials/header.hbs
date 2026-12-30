@@ -1,0 +1,15 @@
+<header class="g-header"><div class="container g-header-inner">
+<a class="g-brand" aria-label="{{@website.name}}" href="{{@website.url}}">
+{{#if @website.logo}}
+<img class="g-logo{{#if @config.custom.darkLogo}} g-logo-light{{/if}}" src="{{@website.logo}}" width="{{@website.logoSize.width}}" height="{{@website.logoSize.height}}" alt="">
+{{#if @config.custom.darkLogo}}<img class="g-logo g-logo-dark" src="{{@config.custom.darkLogo}}" alt="">{{/if}}
+{{/if}}{{#if @website.logo}}{{#if @config.custom.showSiteName}}<span class="g-site-name">{{@website.name}}</span>{{/if}}{{else}}<span class="g-site-name">{{@website.name}}</span>{{/if}}</a>
+<div class="g-controls"><button class="g-mode" id="g-mode" type="button" hidden data-label="{{#if @config.custom.text_mode}}{{@config.custom.text_mode}}{{else}}{{translate 'ui.mode'}}{{/if}}" data-system="{{#if @config.custom.text_system}}{{@config.custom.text_system}}{{else}}{{translate 'ui.system'}}{{/if}}" data-light="{{#if @config.custom.text_light}}{{@config.custom.text_light}}{{else}}{{translate 'ui.light'}}{{/if}}" data-dark="{{#if @config.custom.text_dark}}{{@config.custom.text_dark}}{{else}}{{translate 'ui.dark'}}{{/if}}" aria-label="{{#if @config.custom.text_mode}}{{@config.custom.text_mode}}{{else}}{{translate 'ui.mode'}}{{/if}}">
+<svg class="g-icon-system" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="g-icon-light" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg class="g-icon-dark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 15.2A8.7 8.7 0 0 1 8.8 4a8.8 8.8 0 1 0 11.2 11.2Z"/></svg>
+<span class="g-sr" aria-live="polite"></span></button>
+<button class="g-menu-toggle" hidden aria-expanded="true" aria-controls="g-nav" data-open="{{#if @config.custom.text_menu}}{{@config.custom.text_menu}}{{else}}{{translate 'ui.menu'}}{{/if}}" data-close="{{#if @config.custom.text_closeMenu}}{{@config.custom.text_closeMenu}}{{else}}{{translate 'ui.closeMenu'}}{{/if}}">{{#if @config.custom.text_menu}}{{@config.custom.text_menu}}{{else}}{{translate 'ui.menu'}}{{/if}}</button></div>
+<nav id="g-nav" class="g-nav" aria-label="{{#if @config.custom.text_mainNav}}{{@config.custom.text_mainNav}}{{else}}{{translate 'ui.mainNav'}}{{/if}}">{{> menu menus.mainMenu}}</nav>
+</div></header>
+{{#unless homeHero}}{{#if @customSearchInput}}<div class="container g-search">{{{@customSearchInput}}}</div>{{/if}}{{/unless}}

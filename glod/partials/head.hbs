@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{@website.language}}" data-mode="{{@config.custom.colorMode}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+{{metaDescription}}{{metaRobots}}{{canonicalLink}}{{feedLink}}{{socialMetaTags}}{{jsonLD}}
+{{{publiiHead}}}
+{{#if @config.custom.faviconUpload}}<link rel="icon" href="{{@config.custom.faviconUpload}}">{{/if}}
+{{#if @config.custom.appleTouchIcon}}<link rel="apple-touch-icon" sizes="180x180" href="{{@config.custom.appleTouchIcon}}">{{/if}}
+<script src="{{js 'mode-init.js'}}"></script>
+<link rel="stylesheet" href="{{@website.assetsUrl}}/vendor/bootstrap-grid.min.css">
+<link rel="stylesheet" href="{{css 'style.css'}}">
+<style>:root {--accent-light:{{@config.custom.lightAccent}};--accent-dark:{{@config.custom.darkAccent}};--logo-width:{{@config.custom.logoWidth}}px;--page-width:{{@config.custom.pageWidth}}px;--footer-logo-width:{{@config.custom.footerLogoWidth}}px;}</style>
+{{{@headCustomCode}}}
+</head>
+<body id="top"{{#checkIfAny homeHero @config.custom.rounderCardCorners}} class="{{#if homeHero}}g-has-home-hero{{/if}}{{#if @config.custom.rounderCardCorners}} g-rounder-cards{{/if}}"{{/checkIfAny}}>
+{{{@bodyCustomCode}}}
+<a class="g-skip" href="#content">{{#if @config.custom.text_skip}}{{@config.custom.text_skip}}{{else}}{{translate 'ui.skip'}}{{/if}}</a>
+{{> header}}

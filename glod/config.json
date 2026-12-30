@@ -1,0 +1,1241 @@
+{
+  "name": "Glod",
+  "version": "1.22.15.0",
+  "author": "Glöd theme contributors",
+  "menus": {
+    "mainMenu": {
+      "name": "Main menu",
+      "maxLevels": 3
+    },
+    "footerMenu": {
+      "name": "Footer menu",
+      "maxLevels": 3
+    }
+  },
+  "renderer": {
+    "renderRelatedPosts": true,
+    "relatedPostsNumber": 3,
+    "renderPrevNextPosts": true,
+    "createContentStructure": true,
+    "includeFeaturedInPosts": false,
+    "featuredPostsNumber": -1,
+    "tagsFeaturedPostsNumber": 0,
+    "authorsFeaturedPostsNumber": 0,
+    "createTagPages": true,
+    "createAuthorPages": true,
+    "createTagsList": true,
+    "create404page": true,
+    "createSearchPage": false,
+    "customHTML": {
+      "beforePost": "Before each post",
+      "afterPost": "After each post",
+      "beforePage": "Before each page",
+      "afterPage": "After each page"
+    }
+  },
+  "supportedFeatures": {
+    "pages": true,
+    "blockEditor": true,
+    "tagsList": true,
+    "tagPages": true,
+    "authorPages": true,
+    "tagImages": false,
+    "authorImages": true,
+    "errorPage": true,
+    "searchPage": true,
+    "customSearch": true,
+    "customComments": true,
+    "embedConsents": true
+  },
+  "postTemplates": {
+    "reading": "Reading — narrow text",
+    "fullwidth": "Full width",
+    "sidebar": "Article with sidebar"
+  },
+  "pageTemplates": {
+    "reading": "Reading — narrow text",
+    "fullwidth": "Full width",
+    "landing": "Landing page",
+    "contact": "Contact page",
+    "contactform": "Contact form (PHP)"
+  },
+  "config": [
+    {
+      "name": "logo",
+      "label": "Website logo",
+      "value": "",
+      "type": "upload"
+    },
+    {
+      "name": "postsPerPage",
+      "label": "Posts per page",
+      "value": 9,
+      "type": "number"
+    },
+    {
+      "name": "tagsPostsPerPage",
+      "label": "Tag posts per page",
+      "value": 9,
+      "type": "number"
+    },
+    {
+      "name": "authorsPostsPerPage",
+      "label": "Author posts per page",
+      "value": 9,
+      "type": "number"
+    },
+    {
+      "name": "excerptLength",
+      "label": "Excerpt length",
+      "value": 28,
+      "type": "number"
+    }
+  ],
+  "customConfig": [
+    {
+      "name": "layout",
+      "label": "Post listing layout",
+      "value": "list",
+      "type": "select",
+      "group": "Appearance",
+      "note": "Use the same layout on the homepage, tag pages and author pages.",
+      "options": [
+        {
+          "label": "List",
+          "value": "list"
+        },
+        {
+          "label": "Grid",
+          "value": "grid"
+        },
+        {
+          "label": "Newspaper",
+          "value": "newspaper"
+        }
+      ]
+    },
+    {
+      "name": "gridCardFormat",
+      "label": "Grid card format",
+      "value": "tall",
+      "type": "select",
+      "group": "Appearance",
+      "options": [
+        {
+          "label": "Tall (original)",
+          "value": "tall"
+        },
+        {
+          "label": "Compact rectangle",
+          "value": "rectangle"
+        },
+        {
+          "label": "Compact square",
+          "value": "square"
+        },
+        {
+          "label": "Asymmetric",
+          "value": "asymmetric"
+        }
+      ],
+      "note": "Applies to regular cards in Grid view. Featured and enlarged articles keep their own layout."
+    },
+    {
+      "name": "rounderCardCorners",
+      "label": "Rounder card corners",
+      "value": false,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Use more rounded corners on cards in Grid view."
+    },
+    {
+      "name": "magazineLead",
+      "label": "Large latest article",
+      "value": false,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Enlarge the first regular article below all featured posts on the first blog page. Works in grid and list view. Grid uses one full-width article followed by three columns on large screens."
+    },
+    {
+      "name": "pageWidth",
+      "label": "Maximum page width (px)",
+      "value": "1200",
+      "type": "text",
+      "group": "Appearance",
+      "note": "Enter 640–1800, for example 1200 or 1440. Controls content, posts and the header. The hero image always spans the browser width."
+    },
+    {
+      "name": "colorMode",
+      "label": "Default colour mode",
+      "value": "system",
+      "type": "select",
+      "group": "Appearance",
+      "note": "The visitor's saved choice takes precedence.",
+      "options": [
+        {
+          "label": "System",
+          "value": "system"
+        },
+        {
+          "label": "Light",
+          "value": "light"
+        },
+        {
+          "label": "Dark",
+          "value": "dark"
+        }
+      ]
+    },
+    {
+      "name": "lightAccent",
+      "label": "Light mode accent",
+      "value": "#ac2635",
+      "type": "colorpicker",
+      "group": "Appearance",
+      "note": "Choose a dark colour with at least 4.5:1 contrast against #faf9f6."
+    },
+    {
+      "name": "darkAccent",
+      "label": "Dark mode accent",
+      "value": "#ffad66",
+      "type": "colorpicker",
+      "group": "Appearance",
+      "note": "Choose a light colour with at least 4.5:1 contrast against #181b20."
+    },
+    {
+      "name": "darkLogo",
+      "label": "Dark mode logo",
+      "value": "",
+      "type": "upload",
+      "group": "Appearance",
+      "note": "Optional. Set the main logo under Basic settings."
+    },
+    {
+      "name": "logoWidth",
+      "label": "Logo width (px)",
+      "value": "180",
+      "type": "text",
+      "group": "Appearance",
+      "note": "Enter a number from 64 to 360. Applies to both logo variants and adapts to mobile screens. The height limit preserves the image proportions."
+    },
+    {
+      "name": "showSiteName",
+      "label": "Show the site name beside the logo",
+      "value": true,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Uses the menu text size. Without a logo, the site name is always shown as a fallback."
+    },
+    {
+      "name": "latestNewsBackground",
+      "label": "Latest news background",
+      "value": "plain",
+      "type": "select",
+      "group": "Appearance",
+      "options": [
+        {
+          "label": "Plain",
+          "value": "plain"
+        },
+        {
+          "label": "Soft glow",
+          "value": "glow"
+        },
+        {
+          "label": "Aurora dots",
+          "value": "aurora"
+        },
+        {
+          "label": "Image",
+          "value": "image"
+        }
+      ],
+      "note": "Decorate the blog listing and tag archives with the same background."
+    },
+    {
+      "name": "latestNewsGlowStrength",
+      "label": "Latest news glow strength",
+      "value": "soft",
+      "type": "select",
+      "group": "Appearance",
+      "options": [
+        {
+          "label": "Soft",
+          "value": "soft"
+        },
+        {
+          "label": "Medium",
+          "value": "medium"
+        },
+        {
+          "label": "Strong",
+          "value": "strong"
+        }
+      ],
+      "note": "Applies to Soft glow and Aurora dots."
+    },
+    {
+      "name": "latestNewsCustomGlowColours",
+      "label": "Use custom glow colours",
+      "value": false,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Use the two colours below in both light and dark modes. Turn off to use the active accent colour with a complementary blue."
+    },
+    {
+      "name": "latestNewsGlowLeft",
+      "label": "Latest news glow left colour",
+      "value": "#d57847",
+      "type": "colorpicker",
+      "group": "Appearance"
+    },
+    {
+      "name": "latestNewsGlowRight",
+      "label": "Latest news glow right colour",
+      "value": "#7966ba",
+      "type": "colorpicker",
+      "group": "Appearance"
+    },
+    {
+      "name": "latestNewsBackgroundImage",
+      "label": "Latest news background image",
+      "value": "",
+      "type": "upload",
+      "group": "Appearance",
+      "note": "Used in Image mode. Choose a wide image or texture. The theme softens it and fades it into the page background."
+    },
+    {
+      "name": "latestArticleAsHero",
+      "label": "Use latest article as homepage hero",
+      "value": false,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Use the latest visible article on the first blog page as the hero. Overrides the manual hero image, title and tagline. The article is shown once, and replaces the large latest card. Without an image, a text hero is shown."
+    },
+    {
+      "name": "heroImage",
+      "label": "Homepage hero image",
+      "value": "",
+      "type": "upload",
+      "group": "Appearance",
+      "note": "Optional wide image for the blog homepage. An image of at least 1600 × 700 px is recommended."
+    },
+    {
+      "name": "heroFadeToContent",
+      "label": "Hero transition and divider",
+      "value": true,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Fade the hero image into the page background, or show a subtle divider below a text-only hero. Follows light and dark mode."
+    },
+    {
+      "name": "heroAlt",
+      "label": "Hero image alternative text",
+      "value": "",
+      "type": "text",
+      "group": "Appearance",
+      "note": "Describe the image, or leave this empty if it is decorative."
+    },
+    {
+      "name": "heroTitle",
+      "label": "Homepage hero title",
+      "value": "",
+      "type": "text",
+      "group": "Appearance",
+      "note": "Large, left-aligned title, vertically centred over the hero image. Also shown without a hero image. Leave empty to hide."
+    },
+    {
+      "name": "heroTaglineAlignment",
+      "label": "Hero tagline alignment",
+      "value": "editor",
+      "type": "select",
+      "group": "Appearance",
+      "options": [
+        {
+          "label": "Use text editor alignment",
+          "value": "editor"
+        },
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "note": "Choose an alignment for the whole tagline, or use the formatting saved by the text editor."
+    },
+    {
+      "name": "heroTagline",
+      "label": "Tagline below the hero title",
+      "value": "",
+      "type": "wysiwyg",
+      "group": "Appearance",
+      "note": "Formatted text below the homepage hero title. Supports paragraphs, bold, italic and links. Leave empty to hide."
+    },
+    {
+      "name": "disableHeroOverlay",
+      "label": "Show hero image without dark overlay",
+      "value": false,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Show the homepage hero image in its original colours. When enabled, choose an image that keeps the white hero title and tagline readable."
+    },
+    {
+      "name": "postTitleOnImage",
+      "label": "Show article title on the featured image",
+      "value": false,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Place article titles on the left of the featured image. Articles without a visible featured image keep the title above the content."
+    },
+    {
+      "name": "postTitleImageOverlay",
+      "label": "Darken featured image behind article title",
+      "value": true,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Add a dark overlay for readability when the article title is displayed on the image."
+    },
+    {
+      "name": "pageTitleOnImage",
+      "label": "Show page title on the featured image",
+      "value": false,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Place the title on the left of the featured image. Requires the page title and featured image to be enabled. Without an image, the title stays above the content."
+    },
+    {
+      "name": "pageTitleImageOverlay",
+      "label": "Darken featured image behind page title",
+      "value": true,
+      "type": "checkbox",
+      "group": "Appearance",
+      "note": "Add a dark overlay for readability when the page title is displayed on the image."
+    },
+    {
+      "name": "showExcerpt",
+      "label": "Show excerpts",
+      "value": true,
+      "type": "checkbox",
+      "group": "Content",
+      "note": ""
+    },
+    {
+      "name": "showTags",
+      "label": "Show tags in post listings",
+      "value": true,
+      "type": "checkbox",
+      "group": "Content",
+      "note": ""
+    },
+    {
+      "name": "dateFormat",
+      "label": "Date format",
+      "value": "LL",
+      "type": "text",
+      "group": "Content",
+      "note": "Moment format used by Publii's date helper. LL displays the full localised date. Set the language in Site Settings."
+    },
+    {
+      "name": "footerText",
+      "label": "Footer text (formatted HTML)",
+      "value": "© Glöd",
+      "type": "wysiwyg",
+      "group": "Footer",
+      "note": "Text below the logo. Supports paragraphs, headings, bold text, links and HTML. Use the separate field for copyright.",
+      "rows": 5
+    },
+    {
+      "name": "socialOneLabel",
+      "label": "Custom link 1: label",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": ""
+    },
+    {
+      "name": "socialOneUrl",
+      "label": "Custom link 1: full HTTPS URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": ""
+    },
+    {
+      "name": "socialTwoLabel",
+      "label": "Custom link 2: label",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": ""
+    },
+    {
+      "name": "socialTwoUrl",
+      "label": "Custom link 2: full HTTPS URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": ""
+    },
+    {
+      "name": "showRss",
+      "label": "Show RSS link",
+      "value": true,
+      "type": "checkbox",
+      "group": "Footer",
+      "note": "Also enable RSS in Site Settings."
+    },
+    {
+      "name": "text_skip",
+      "label": "Skip to content",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_mainNav",
+      "label": "Main navigation",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_footerNav",
+      "label": "Footer navigation",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_menu",
+      "label": "Menu",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_closeMenu",
+      "label": "Close menu",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_mode",
+      "label": "Colour mode",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_system",
+      "label": "System",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_light",
+      "label": "Light",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_dark",
+      "label": "Dark",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_latest",
+      "label": "Latest stories",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_readMore",
+      "label": "Read more",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_empty",
+      "label": "No stories yet. Check back soon.",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_published",
+      "label": "Published",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_updated",
+      "label": "Updated",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_by",
+      "label": "By",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_tags",
+      "label": "Tags",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_authors",
+      "label": "Authors",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_previous",
+      "label": "Previous article",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_next",
+      "label": "Next article",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_related",
+      "label": "You may also enjoy",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_comments",
+      "label": "Comments",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_pagination",
+      "label": "Pagination",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_prevPage",
+      "label": "Previous page",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_nextPage",
+      "label": "Next page",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_home",
+      "label": "Back to home",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_notFound",
+      "label": "Page not found",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_notFoundText",
+      "label": "This page may have moved or no longer exists.",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_rss",
+      "label": "RSS feed",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_tagArchive",
+      "label": "Topic",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "text_authorArchive",
+      "label": "Written by",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "showFooterLogo",
+      "label": "Show footer logo",
+      "value": true,
+      "type": "checkbox",
+      "group": "Footer",
+      "note": "Uses the separate footer logo, then the dark mode logo, then the main site logo."
+    },
+    {
+      "name": "footerLogo",
+      "label": "Separate footer logo",
+      "value": "",
+      "type": "upload",
+      "group": "Footer",
+      "note": "Optional. A light logo works well against the dark footer background."
+    },
+    {
+      "name": "footerLogoWidth",
+      "label": "Maximum footer logo width (px)",
+      "value": "180",
+      "type": "text",
+      "group": "Footer",
+      "note": "64–320 px. Preserves image proportions, with a maximum height of 100 px."
+    },
+    {
+      "name": "copyrightText",
+      "label": "Copyright at the bottom left",
+      "value": "",
+      "type": "text",
+      "group": "Footer",
+      "note": "Example: © 2026 Your name. Leave empty to hide."
+    },
+    {
+      "name": "showFooterContact",
+      "label": "Show contact section",
+      "value": true,
+      "type": "checkbox",
+      "group": "Footer",
+      "note": "Shown when at least one contact field is filled in."
+    },
+    {
+      "name": "contactName",
+      "label": "Contact person or company name",
+      "value": "",
+      "type": "text",
+      "group": "Footer",
+      "note": "Optional name in the contact section."
+    },
+    {
+      "name": "contactPhone",
+      "label": "Phone number",
+      "value": "",
+      "type": "text",
+      "group": "Footer",
+      "note": "International format is recommended, for example +46701234567. The number becomes a clickable phone link."
+    },
+    {
+      "name": "contactEmail",
+      "label": "Email address",
+      "value": "",
+      "type": "text",
+      "group": "Footer",
+      "note": "Enter an address without mailto:. A clickable email link is created automatically."
+    },
+    {
+      "name": "contactAddress",
+      "label": "Street or postal address",
+      "value": "",
+      "type": "textarea",
+      "group": "Footer",
+      "note": "Plain address text. Wraps to fit the available width."
+    },
+    {
+      "name": "showFooterMenu",
+      "label": "Show the Publii footer menu",
+      "value": true,
+      "type": "checkbox",
+      "group": "Footer",
+      "note": "Assign a menu to the Footer menu position in Publii's menu manager."
+    },
+    {
+      "name": "showFooterSocial",
+      "label": "Show social links and RSS section",
+      "value": true,
+      "type": "checkbox",
+      "group": "Footer",
+      "note": "RSS appears alongside the social links. RSS also has its own visibility setting."
+    },
+    {
+      "name": "text_footerContact",
+      "label": "Contact section heading",
+      "value": "",
+      "type": "text",
+      "group": "Footer",
+      "note": "Custom section heading. Leave empty to use the language file."
+    },
+    {
+      "name": "text_footerLinks",
+      "label": "Menu section heading",
+      "value": "",
+      "type": "text",
+      "group": "Footer",
+      "note": "Custom section heading. Leave empty to use the language file."
+    },
+    {
+      "name": "text_footerFollow",
+      "label": "Social section heading",
+      "value": "",
+      "type": "text",
+      "group": "Footer",
+      "note": "Custom section heading. Leave empty to use the language file."
+    },
+    {
+      "name": "text_backTop",
+      "label": "Back to top",
+      "value": "",
+      "type": "text",
+      "group": "Interface text",
+      "note": "Optional custom translation. Leave empty to use the language file."
+    },
+    {
+      "name": "social_facebook",
+      "label": "Facebook – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_instagram",
+      "label": "Instagram – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_x",
+      "label": "X – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_linkedin",
+      "label": "LinkedIn – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_youtube",
+      "label": "YouTube – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_tiktok",
+      "label": "TikTok – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_bluesky",
+      "label": "Bluesky – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_mastodon",
+      "label": "Mastodon – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "social_github",
+      "label": "GitHub – profile URL",
+      "value": "",
+      "type": "text",
+      "group": "Social media",
+      "note": "Full HTTPS profile URL. Leave empty to hide the link and icon."
+    },
+    {
+      "name": "faviconUpload",
+      "label": "Site favicon",
+      "value": "",
+      "type": "smallupload",
+      "upload": true,
+      "group": "Favicon",
+      "note": "Choose a square PNG, ICO or SVG. A 32 × 32 or 48 × 48 px PNG works well. Leave empty to omit the theme favicon tag."
+    },
+    {
+      "name": "appleTouchIcon",
+      "label": "Apple touch icon (optional)",
+      "value": "",
+      "type": "smallupload",
+      "upload": true,
+      "group": "Favicon",
+      "note": "A 180 × 180 px PNG for iPhone/iPad home screen shortcuts. Leave empty if not needed."
+    },
+    {
+      "name": "contactFormRecipient",
+      "label": "Contact form recipient email",
+      "value": "",
+      "type": "text",
+      "group": "Content",
+      "note": "Messages are sent here by PHP on your hosting server. Select the Contact form (PHP) page template. PHP mail() must be enabled by your host."
+    },
+    {
+      "name": "contactFormSender",
+      "label": "Contact form sender email (optional)",
+      "value": "",
+      "type": "text",
+      "group": "Content",
+      "note": "Use an address allowed by your hosting provider. If empty, uses no-reply at the recipient email domain."
+    }
+  ],
+  "files": {
+    "assetsPath": "assets",
+    "partialsPath": "partials",
+    "useDynamicAssets": true,
+    "ignoreAssets": [
+      ".DS_Store"
+    ],
+    "responsiveImages": {
+      "contentImages": {
+        "sizes": "auto, (max-width: 767.98px) calc(100vw - 40px), (min-width: 1800px) 1752px, calc(100vw - 48px)",
+        "dimensions": {
+          "sm": {
+            "width": 480,
+            "height": "auto"
+          },
+          "md": {
+            "width": 768,
+            "height": "auto"
+          },
+          "lg": {
+            "width": 1200,
+            "height": "auto"
+          },
+          "xl": {
+            "width": 1440,
+            "height": "auto"
+          },
+          "xxl": {
+            "width": 1800,
+            "height": "auto"
+          }
+        }
+      },
+      "featuredImages": {
+        "sizes": {
+          "post": "(min-width: 1200px) 1120px, calc(100vw - 40px)",
+          "cards": "(min-width: 1200px) 360px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+        },
+        "dimensions": {
+          "sm": {
+            "width": 480,
+            "height": "auto",
+            "group": "post,cards"
+          },
+          "md": {
+            "width": 768,
+            "height": "auto",
+            "group": "post,cards"
+          },
+          "lg": {
+            "width": 1200,
+            "height": "auto",
+            "group": "post,cards"
+          },
+          "xl": {
+            "width": 1600,
+            "height": "auto",
+            "group": "post,cards"
+          }
+        }
+      }
+    }
+  },
+  "postConfig": [
+    {
+      "name": "showHero",
+      "label": "Feature image as hero",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showAuthor",
+      "label": "Author",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showDate",
+      "label": "Publication date",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showUpdated",
+      "label": "Show updated date below the article title",
+      "value": 0,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ],
+      "note": "Show Updated on next to the publication date when the article has been modified. Can be overridden for individual posts."
+    },
+    {
+      "name": "showTags",
+      "label": "Tags below the post",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showNavigation",
+      "label": "Previous/next post navigation",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showRelated",
+      "label": "Related posts",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showComments",
+      "label": "Plugin comments",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "pageConfig": [
+    {
+      "name": "showTitle",
+      "label": "Page title",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showFeatureImage",
+      "label": "Page feature image",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "authorConfig": [
+    {
+      "name": "showAvatar",
+      "label": "Author profile image",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "showDescription",
+      "label": "Description on the author page",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "tagConfig": [
+    {
+      "name": "showDescription",
+      "label": "Description on the tag page",
+      "value": 1,
+      "type": "select",
+      "options": [
+        {
+          "label": "Show",
+          "value": 1
+        },
+        {
+          "label": "Hide",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

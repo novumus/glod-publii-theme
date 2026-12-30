@@ -1,0 +1,23 @@
+<footer class="g-footer"><div class="container">
+<div class="g-footer-main">
+<div class="g-footer-about">
+{{#if @config.custom.showFooterLogo}}<a class="g-footer-logo-link" href="{{@website.url}}" aria-label="{{@website.name}}">
+{{#if @config.custom.footerLogo}}<img class="g-footer-logo" src="{{@config.custom.footerLogo}}" alt="{{@website.name}}">{{else}}{{#if @config.custom.darkLogo}}<img class="g-footer-logo" src="{{@config.custom.darkLogo}}" alt="{{@website.name}}">{{else}}{{#if @website.logo}}<img class="g-footer-logo" src="{{@website.logo}}" width="{{@website.logoSize.width}}" height="{{@website.logoSize.height}}" alt="{{@website.name}}">{{/if}}{{/if}}{{/if}}</a>{{/if}}
+{{#if @config.custom.footerText}}<div class="g-footer-copy">{{{@config.custom.footerText}}}</div>{{/if}}
+</div>
+{{#if @config.custom.showFooterContact}}{{#checkIfAny @config.custom.contactName @config.custom.contactPhone @config.custom.contactEmail @config.custom.contactAddress}}
+<section class="g-footer-section g-footer-contact"><h2>{{#if @config.custom.text_footerContact}}{{@config.custom.text_footerContact}}{{else}}{{translate 'ui.footerContact'}}{{/if}}</h2>
+{{#if @config.custom.contactName}}<h3>{{@config.custom.contactName}}</h3>{{/if}}
+<address><ul>
+{{#if @config.custom.contactPhone}}<li>{{> footer-icon kind='phone'}}<a href="tel:{{@config.custom.contactPhone}}">{{@config.custom.contactPhone}}</a></li>{{/if}}
+{{#if @config.custom.contactEmail}}<li>{{> footer-icon kind='email'}}<a href="mailto:{{@config.custom.contactEmail}}">{{@config.custom.contactEmail}}</a></li>{{/if}}
+{{#if @config.custom.contactAddress}}<li>{{> footer-icon kind='location'}}<span>{{@config.custom.contactAddress}}</span></li>{{/if}}
+</ul></address></section>{{/checkIfAny}}{{/if}}
+{{#if @config.custom.showFooterMenu}}{{#if menus.footerMenu}}<nav class="g-footer-section g-footer-links" aria-label="{{#if @config.custom.text_footerNav}}{{@config.custom.text_footerNav}}{{else}}{{translate 'ui.footerNav'}}{{/if}}"><h2>{{#if @config.custom.text_footerLinks}}{{@config.custom.text_footerLinks}}{{else}}{{translate 'ui.footerLinks'}}{{/if}}</h2>{{> footer-menu menus.footerMenu}}</nav>{{/if}}{{/if}}
+{{#if @config.custom.showFooterSocial}}{{#checkIfAny @config.custom.socialOneUrl @config.custom.socialTwoUrl @config.custom.social_facebook @config.custom.social_instagram @config.custom.social_x @config.custom.social_linkedin @config.custom.social_youtube @config.custom.social_tiktok @config.custom.social_bluesky @config.custom.social_mastodon @config.custom.social_github}}{{> footer-social}}{{else}}{{#if @config.custom.showRss}}{{#if @config.site.feed.enableRss}}{{#checkIf (feedLink) '!=' ''}}{{> footer-social}}{{/checkIf}}{{/if}}{{/if}}{{/checkIfAny}}{{/if}}
+</div>
+<div class="g-footer-bottom">{{#if @config.custom.copyrightText}}<p>{{@config.custom.copyrightText}}</p>{{/if}}<a class="g-back-top" href="#top">{{#if @config.custom.text_backTop}}{{@config.custom.text_backTop}}{{else}}{{translate 'ui.backTop'}}{{/if}} <span aria-hidden="true">↑</span></a></div>
+</div></footer>
+<script defer src="{{js 'main.js'}}"></script>
+{{{@footerCustomCode}}}{{{publiiFooter}}}
+</body></html>

@@ -1,0 +1,17 @@
+<section class="g-mail-panel">
+  <h2>{{translate 'ui.formIntro'}}</h2>
+  {{#if @config.custom.contactFormRecipient}}
+  <form class="g-mail-form" action="{{@website.assetsUrl}}/php/contact.php" method="post"
+    data-sending="{{translate 'ui.formSending'}}" data-success="{{translate 'ui.formSent'}}" data-error="{{translate 'ui.formError'}}">
+    <div class="g-mail-row">
+      <label>{{translate 'ui.formName'}}<input name="name" autocomplete="name" maxlength="150" required></label>
+      <label>{{translate 'ui.formEmail'}}<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    </div>
+    <label>{{translate 'ui.formSubject'}}<input name="subject" maxlength="200" required></label>
+    <label>{{translate 'ui.formMessage'}}<textarea name="message" rows="7" maxlength="10000" required></textarea></label>
+    <div class="g-mail-trap" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="g-mail-actions"><button type="submit">{{translate 'ui.formSend'}} <span aria-hidden="true">↗</span></button><small>{{translate 'ui.formPrivacy'}}</small></div>
+    <p class="g-mail-status" role="status" aria-live="polite" tabindex="-1"></p>
+  </form>
+  {{else}}<p>{{translate 'ui.formUnavailable'}}</p>{{/if}}
+</section>

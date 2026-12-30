@@ -1,0 +1,10 @@
+{{#if (glodIsColourBackground @config.custom.latestNewsBackground)}}
+  <div class="g-latest-backdrop g-latest-glow g-latest-effect-{{@config.custom.latestNewsBackground}} g-latest-glow-{{@config.custom.latestNewsGlowStrength}}" aria-hidden="true"{{#if @config.custom.latestNewsCustomGlowColours}} style="--glow-left: {{@config.custom.latestNewsGlowLeft}}; --glow-right: {{@config.custom.latestNewsGlowRight}}"{{/if}}></div>
+{{/if}}
+{{#checkIf @config.custom.latestNewsBackground '==' 'image'}}
+  {{#if @config.custom.latestNewsBackgroundImage}}
+    <div class="g-latest-backdrop g-latest-image" aria-hidden="true">
+      <img src="{{@config.custom.latestNewsBackgroundImage}}" alt="" decoding="async">
+    </div>
+  {{/if}}
+{{/checkIf}}

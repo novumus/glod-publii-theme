@@ -1,0 +1,7 @@
+<h1><a href="{{url}}">{{title}}</a></h1>
+<div class="g-article-hero-meta">
+  {{> byline}}
+  <span class="g-meta">{{#if @config.custom.text_published}}{{@config.custom.text_published}}{{else}}{{translate 'ui.published'}}{{/if}} <time datetime="{{date createdAt 'YYYY-MM-DDTHH:mm:ssZ'}}">{{date createdAt @config.custom.dateFormat}}</time></span>
+</div>
+{{#if excerpt}}<div class="g-hero-tagline g-article-hero-excerpt">{{{excerpt}}}</div>{{/if}}
+<a class="g-article-hero-read g-action" href="{{url}}">{{#if @config.custom.text_readMore}}{{@config.custom.text_readMore}}{{else}}{{translate 'ui.readMore'}}{{/if}} <span aria-hidden="true">→</span></a>

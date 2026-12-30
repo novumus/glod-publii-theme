@@ -1,0 +1,15 @@
+<section class="g-footer-section g-footer-follow"><h2>{{#if @config.custom.text_footerFollow}}{{@config.custom.text_footerFollow}}{{else}}{{translate 'ui.footerFollow'}}{{/if}}</h2><ul class="g-social">
+{{#if @config.custom.social_facebook}}<li><a class="g-social-facebook" href="{{@config.custom.social_facebook}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='facebook'}}</span>Facebook</a></li>{{/if}}
+{{#if @config.custom.social_instagram}}<li><a class="g-social-instagram" href="{{@config.custom.social_instagram}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='instagram'}}</span>Instagram</a></li>{{/if}}
+{{#if @config.custom.social_x}}<li><a class="g-social-x" href="{{@config.custom.social_x}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='x'}}</span>X</a></li>{{/if}}
+{{#if @config.custom.social_linkedin}}<li><a class="g-social-linkedin" href="{{@config.custom.social_linkedin}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='linkedin'}}</span>LinkedIn</a></li>{{/if}}
+{{#if @config.custom.social_youtube}}<li><a class="g-social-youtube" href="{{@config.custom.social_youtube}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='youtube'}}</span>YouTube</a></li>{{/if}}
+{{#if @config.custom.social_tiktok}}<li><a class="g-social-tiktok" href="{{@config.custom.social_tiktok}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='tiktok'}}</span>TikTok</a></li>{{/if}}
+{{#if @config.custom.social_bluesky}}<li><a class="g-social-bluesky" href="{{@config.custom.social_bluesky}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='bluesky'}}</span>Bluesky</a></li>{{/if}}
+{{#if @config.custom.social_mastodon}}<li><a class="g-social-mastodon" href="{{@config.custom.social_mastodon}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='mastodon'}}</span>Mastodon</a></li>{{/if}}
+{{#if @config.custom.social_github}}<li><a class="g-social-github" href="{{@config.custom.social_github}}" rel="me"><span class="g-social-symbol">{{> social-icon kind='github'}}</span>GitHub</a></li>{{/if}}
+
+{{#if @config.custom.socialOneUrl}}{{#if @config.custom.socialOneLabel}}<li><a href="{{@config.custom.socialOneUrl}}" rel="me"><span class="g-social-symbol" aria-hidden="true">↗</span>{{@config.custom.socialOneLabel}}</a></li>{{/if}}{{/if}}
+{{#if @config.custom.socialTwoUrl}}{{#if @config.custom.socialTwoLabel}}<li><a href="{{@config.custom.socialTwoUrl}}" rel="me"><span class="g-social-symbol" aria-hidden="true">↗</span>{{@config.custom.socialTwoLabel}}</a></li>{{/if}}{{/if}}
+{{#if @config.custom.showRss}}{{#if @config.site.feed.enableRss}}{{#checkIf (feedLink) '!=' ''}}<li><a class="g-rss-icon" href="{{@website.rootUrl}}feed.xml" aria-label="{{#if @config.custom.text_rss}}{{@config.custom.text_rss}}{{else}}{{translate 'ui.rss'}}{{/if}}"><span class="g-social-symbol">{{> footer-icon kind='rss'}}</span>{{#if @config.custom.text_rss}}{{@config.custom.text_rss}}{{else}}{{translate 'ui.rss'}}{{/if}}</a></li>{{/checkIf}}{{/if}}{{/if}}
+</ul></section>

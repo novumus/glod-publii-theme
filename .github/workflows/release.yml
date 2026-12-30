@@ -1,0 +1,30 @@
+name: Release Glöd
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency: release-${{ github.ref }}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and build packages
+        run: |
+          python3 tests/check-config.py
+          python3 scripts/package.py "$GITHUB_REF_NAME"
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+      - name: Publish verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Glöd $version" \
+            --notes "Install glod-$version.zip in Publii. The source ZIP is for development." \
+            "dist/glod-$version.zip" "dist/glod-$version-source.zip" dist/SHA256SUMS.txt
